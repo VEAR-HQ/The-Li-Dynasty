@@ -1,0 +1,485 @@
+/* Highlights and wardrobe styles. */
+
+.highlight-card {
+  transform:translate3d(0,0,0);
+}
+
+.wardrobe-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+}
+
+.wardrobe-card {
+  min-width:0;
+}
+
+.wardrobe-visual {
+  height:26rem;
+  position:relative;
+  overflow:hidden;
+  background:var(--blue);
+  perspective:900px;
+  border:1px solid #d4a55a55;
+}
+
+.wardrobe-visual img {
+  position:absolute;
+  inset:0;
+  transition:opacity .4s,transform 1s;
+  filter:saturate(1.02) contrast(1.04);
+}
+
+.wardrobe-visual img:nth-child(n+2) {
+  opacity:0;
+}
+
+.wardrobe-card:hover .wardrobe-visual img:first-child {
+  opacity:0;
+}
+
+.wardrobe-card:hover .wardrobe-visual img:nth-child(2) {
+  opacity:1;
+  transform:scale(1.06);
+}
+
+.wardrobe-card:hover .wardrobe-visual img:nth-child(3) {
+  opacity:.0;
+}
+
+.wardrobe-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-top:1rem;
+  gap:.5rem;
+}
+
+.wardrobe-info h3 {
+  font:400 1.5rem var(--serif);
+  margin:0;
+}
+
+.wardrobe-info small {
+  display:block;
+  font-size:.62rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  opacity:.6;
+}
+
+.wardrobe-info button {
+  border:0;
+  background:none;
+  color:var(--gold);
+  font-size:.65rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+@media(max-width:900px) {
+  .wardrobe-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:900px) {
+  .wardrobe-visual {
+    height:25rem;
+  }
+}
+
+@media(max-width:600px) {
+  .wardrobe-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:.7rem;
+  }
+}
+
+@media(max-width:600px) {
+  .wardrobe-visual {
+    height:17rem;
+  }
+}
+
+@media(max-width:600px) {
+  .wardrobe-info {
+    display:block;
+  }
+}
+
+@media(max-width:600px) {
+  .wardrobe-info h3 {
+    font-size:1.2rem;
+  }
+}
+
+@media(max-width:600px) {
+  .wardrobe-info button {
+    margin-top:.5rem;
+    padding:0;
+  }
+}
+
+.wardrobe {
+  background:var(--navy);
+  color:#E9E5DC;
+}
+
+.wardrobe h2 em {
+  color:#C7AD80;
+}
+
+.highlight-card {
+  height:42rem;
+  min-height:32rem;
+  position:relative;
+  overflow:hidden;
+  background:var(--navy);
+  color:#E9E5DC;
+}
+
+.highlight-card:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,30,61,.02) 20%,rgba(0,30,61,.18) 45%,rgba(0,30,61,.9) 100%);
+  pointer-events:none;
+}
+
+.highlight-media {
+  position:absolute;
+  inset:0;
+}
+
+.highlight-media img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(.12) saturate(1.04) contrast(1.08);
+  transition:transform 1s,filter 1s;
+}
+
+.highlight-media video {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(.12) saturate(1.04) contrast(1.08);
+  transition:transform 1s,filter 1s;
+}
+
+.highlight-media video {
+  background:#001E3D;
+}
+
+.wardrobe {
+  overflow-x:clip;
+  overflow-y:visible;
+}
+
+.highlight-track {
+  height:calc(var(--highlight-count,1)*76svh);
+  position:relative;
+}
+
+.highlight-sticky {
+  position:sticky;
+  top:12vh;
+  height:76vh;
+  min-height:32rem;
+  isolation:isolate;
+}
+
+.highlight-stack {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(34%,30rem);
+  height:90%;
+  perspective:1200px;
+  transform:translate(-50%,-50%);
+}
+
+.highlight-card {
+  position:absolute;
+  inset:0;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  will-change:transform,opacity;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .4s ease;
+}
+
+.highlight-card:after {
+  background:linear-gradient(180deg,rgba(0,30,61,.02),rgba(0,30,61,.08) 50%,rgba(0,30,61,.28));
+}
+
+.highlight-media {
+  inset:0;
+}
+
+.highlight-media img {
+  filter:grayscale(.12) saturate(1.04) contrast(1.08);
+}
+
+.highlight-media video {
+  filter:grayscale(.12) saturate(1.04) contrast(1.08);
+}
+
+.highlight-details {
+  position:absolute;
+  z-index:2;
+  top:2%;
+  right:0;
+  width:25%;
+  min-height:12rem;
+}
+
+.highlight-detail {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  opacity:0;
+  visibility:hidden;
+  transform:translate3d(1.5rem,0,0);
+  transition:opacity .45s ease,transform .55s ease,visibility .45s;
+}
+
+.highlight-detail.active {
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.highlight-scroll-cue {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  margin-top:1.6rem;
+  color:#C7AD80;
+  font-size:.54rem;
+  letter-spacing:.17em;
+}
+
+.highlight-scroll-cue span {
+  font-size:1rem;
+  animation:highlight-nudge 1.7s ease-in-out infinite;
+}
+
+.highlight-titles {
+  position:absolute;
+  z-index:2;
+  left:0;
+  bottom:-4%;
+  width:max-content;
+  max-width:calc(100vw - 2rem);
+  min-height:7rem;
+}
+
+.highlight-title {
+  position:absolute;
+  inset:0;
+  margin:0;
+  font:600 clamp(3rem,5vw,5rem)/.92 var(--serif);
+  letter-spacing:-.035em;
+  white-space:nowrap;
+  text-shadow:0 2px 18px rgba(0,30,61,.66);
+  opacity:0;
+  visibility:hidden;
+  transform:translate3d(1.5rem,0,0);
+  transition:opacity .45s ease,transform .55s ease,visibility .45s;
+}
+
+.highlight-title.active {
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.highlight-track.reduced-motion {
+  height:auto;
+}
+
+.highlight-track.reduced-motion .highlight-sticky {
+  position:relative;
+  top:auto;
+  height:auto;
+  min-height:0;
+  display:grid;
+  gap:2rem;
+  padding:2rem 0;
+}
+
+.highlight-track.reduced-motion .highlight-stack {
+  position:relative;
+  top:auto;
+  left:auto;
+  transform:none;
+  width:100%;
+  height:auto;
+  display:grid;
+  gap:1.5rem;
+}
+
+.highlight-track.reduced-motion .highlight-card {
+  position:relative;
+  height:min(70vh,42rem);
+  min-height:25rem;
+  opacity:1!important;
+  transform:none!important;
+}
+
+.highlight-track.reduced-motion .highlight-details {
+  position:relative;
+  top:auto;
+  right:auto;
+  width:auto;
+  display:grid;
+  gap:2rem;
+  margin:2rem 0 0;
+}
+
+.highlight-track.reduced-motion .highlight-detail {
+  position:relative;
+  inset:auto;
+  min-height:15rem;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.highlight-track.reduced-motion .highlight-titles {
+  position:relative;
+  left:auto;
+  bottom:auto;
+  width:auto;
+  display:grid;
+  gap:1rem;
+}
+
+.highlight-track.reduced-motion .highlight-title {
+  position:relative;
+  inset:auto;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.highlight-track.reduced-motion .highlight-scroll-cue {
+  display:none;
+}
+
+@media(max-width:600px) {
+  .highlight-track {
+    height:calc(var(--highlight-count,1)*88svh);
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-sticky {
+    top:6vh;
+    height:88svh;
+    min-height:34rem;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-stack {
+    top:46%;
+    width:52%;
+    height:42%;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-details {
+    top:0;
+    width:58%;
+    min-height:11rem;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-detail {
+    justify-content:flex-start;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-scroll-cue {
+    margin-top:.6rem;
+    font-size:.43rem;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-titles {
+    bottom:-3%;
+    width:max-content;
+    min-height:5.5rem;
+  }
+}
+
+@media(max-width:600px) {
+  .highlight-title {
+    font-size:clamp(2.1rem,10vw,3.8rem);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .highlight-card {
+    transition:none!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .highlight-detail {
+    transition:none!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .highlight-scroll-cue span {
+    animation:none;
+  }
+}
+
+.wardrobe-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.1rem;
+}
+
+.wardrobe-card {
+  display:flex;
+  flex-direction:column;
+}
+
+@media(max-width:900px) {
+  .wardrobe-visual {
+    height:24rem;
+  }
+}
+
+.wardrobe h2 {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:1.02;
+}
+
+@media(max-width:700px) {
+  .wardrobe h2 {
+    line-height:1.04;
+  }
+}
+
+.wardrobe h2 {
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-weight:400;
+  letter-spacing:-.025em;
+}

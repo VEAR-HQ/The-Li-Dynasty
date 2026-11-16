@@ -1,0 +1,630 @@
+/* Application-wide design tokens, reset rules, shared layout, and global refinements. */
+
+:root {
+  --navy:#001E3D;
+  --navy-deep:#001E3D;
+  --navy-soft:#001E3D;
+  --champ:#E7E2CE;
+  --ivory:#F5F4F0;
+  --gold:#D4A55A;
+  --ant:#8C6D2E;
+  --blue:#001E3D;
+  --taupe:#BEB7A7;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+  --container:88rem;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  font-size:16px;
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--navy);
+  font:400 1rem/1.65 var(--sans);
+  overflow-x:hidden;
+}
+
+body.lock {
+  overflow:hidden;
+}
+
+.scroll-lift {
+  will-change:transform,opacity;
+  transition:transform .35s ease-out,opacity .35s ease-out;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+}
+
+input {
+  font:inherit;
+}
+
+select {
+  font:inherit;
+}
+
+textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.container {
+  width:min(calc(100% - 4rem),var(--container));
+  margin:auto;
+}
+
+section {
+  padding:7.5rem 0;
+  overflow:hidden;
+}
+
+.section-cream {
+  background:var(--ivory);
+}
+
+.section-champ {
+  background:var(--champ);
+}
+
+.section-ivory {
+  background:var(--ivory);
+}
+
+.section-navy {
+  background:var(--navy);
+  color:var(--champ);
+}
+
+h1 {
+  margin-top:0;
+}
+
+h2 {
+  margin-top:0;
+}
+
+h3 {
+  margin-top:0;
+}
+
+p {
+  margin-top:0;
+}
+
+h2 {
+  font:400 clamp(3rem,6vw,6.6rem)/.91 var(--serif);
+  letter-spacing:-.035em;
+  margin:1rem 0 2rem;
+}
+
+h2 em {
+  font-weight:400;
+}
+
+h1 em {
+  font-weight:400;
+}
+
+em {
+  font-style:italic;
+}
+
+.eyebrow {
+  font:500 .68rem/1.4 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ant);
+}
+
+.section-navy .eyebrow {
+  color:var(--gold);
+}
+
+.gold-rule {
+  width:3.5rem;
+  height:1px;
+  background:var(--ant);
+  margin:1.8rem 0;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(1.5rem);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+.loader {
+  position:fixed;
+  z-index:200;
+  inset:0;
+  background:var(--navy);
+  color:var(--champ);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:1.5rem;
+  transition:transform .8s cubic-bezier(.7,0,.2,1);
+  border-radius:0 0 1.5rem 1.5rem;
+}
+
+.loader.done {
+  transform:translateY(-105%);
+}
+
+.loader-brand {
+  font:400 1.15rem var(--serif);
+  letter-spacing:.28em;
+  color:var(--gold);
+}
+
+.loader p {
+  font:italic 1.1rem var(--serif);
+  margin:0;
+}
+
+.loadline {
+  width:min(18rem,70vw);
+  height:1px;
+  background:#ffffff30;
+}
+
+.loadline i {
+  display:block;
+  width:0;
+  height:100%;
+  background:var(--gold);
+}
+
+.loader span {
+  font-size:.7rem;
+  letter-spacing:.2em;
+}
+
+.outline-btn {
+  border:1px solid #ffffff66;
+  color:var(--champ);
+  background:none;
+  padding:.7rem 1.2rem;
+  border-radius:99px;
+}
+
+.pill-btn {
+  border:0;
+  border-radius:99px;
+  display:inline-flex;
+  align-items:center;
+  gap:1.3rem;
+  padding:.45rem .5rem .45rem 1.4rem;
+  font-size:.68rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  font-weight:500;
+  transition:transform .25s;
+}
+
+.pill-btn:hover {
+  transform:translateY(-3px);
+}
+
+.pill-btn b {
+  font-size:1rem;
+  width:2.2rem;
+  height:2.2rem;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:400;
+}
+
+.pill-btn.light {
+  background:var(--champ);
+  color:var(--navy);
+}
+
+.pill-btn.light b {
+  background:var(--navy);
+  color:var(--champ);
+}
+
+.pill-btn.ghost {
+  border:1px solid #ffffff88;
+  color:var(--champ);
+  padding:.5rem 1.1rem;
+}
+
+.pill-btn.ghost b {
+  background:transparent;
+}
+
+.pill-btn.dark {
+  background:var(--navy);
+  color:var(--champ);
+}
+
+.pill-btn.dark b {
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.photo-caption {
+  position:absolute;
+  z-index:1;
+  bottom:1.5rem;
+  left:1.7rem;
+  color:var(--champ);
+  font-size:.6rem;
+  letter-spacing:.18em;
+}
+
+.section-intro {
+  max-width:42rem;
+  color:#d0cbbb;
+  margin:-1.2rem 0 2.5rem;
+}
+
+@media(max-width:600px) {
+  html {
+    font-size:16px;
+  }
+}
+
+@media(max-width:600px) {
+  section {
+    padding:5rem 0;
+  }
+}
+
+@media(max-width:600px) {
+  .container {
+    width:calc(100% - 2.2rem);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *:before {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *:after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+:root {
+  --navy:#001E3D;
+  --champ:#E9E5DC;
+  --ivory:#F7F5F0;
+  --gold:#B79A6A;
+  --ant:#8B7350;
+  --blue:#001E3D;
+  --taupe:#C8C0B3;
+  --ink:var(--navy);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+  --container:90rem;
+}
+
+html {
+  scroll-padding-top:5rem;
+}
+
+body {
+  background:var(--ivory);
+  color:var(--ink);
+  font-weight:400;
+  letter-spacing:.005em;
+}
+
+.container {
+  width:min(calc(100% - 7rem),var(--container));
+}
+
+section {
+  padding:8.5rem 0;
+}
+
+h2 {
+  font-size:clamp(3.5rem,7vw,7.4rem);
+  line-height:.88;
+  letter-spacing:-.045em;
+}
+
+.eyebrow {
+  font-size:.62rem;
+  letter-spacing:.25em;
+  color:var(--ant);
+}
+
+.section-navy .eyebrow {
+  color:#C7AD80;
+}
+
+.gold-rule {
+  background:var(--gold);
+  width:4.5rem;
+}
+
+.pill-btn {
+  border-radius:0;
+  padding:.55rem .6rem .55rem 1.35rem;
+  letter-spacing:.17em;
+  font-size:.61rem;
+}
+
+.pill-btn b {
+  border-radius:0;
+  width:2.1rem;
+  height:2.1rem;
+}
+
+.pill-btn.light {
+  background:#E8E3D9;
+  color:var(--navy);
+}
+
+.pill-btn.light b {
+  background:var(--navy);
+  color:#E8E3D9;
+}
+
+.pill-btn.ghost {
+  border:1px solid #E8E3D980;
+}
+
+.photo-caption {
+  bottom:2rem;
+  left:2rem;
+  font-size:.56rem;
+  letter-spacing:.2em;
+}
+
+body {
+  overflow-x:clip;
+}
+
+html.lenis {
+  height:auto;
+}
+
+html.lenis body {
+  height:auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior:auto!important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior:contain;
+}
+
+.lenis.lenis-stopped {
+  overflow:hidden;
+}
+
+.section-intro {
+  color:#C3BEB2;
+  font-size:.94rem;
+  line-height:1.9;
+  max-width:40rem;
+  margin:-1rem 0 3rem;
+}
+
+@keyframes highlight-nudge {
+50%{transform:translateY(.35rem)}
+}
+
+/* Layered footer reveal: the final page section scrolls over the footer,
+   revealing it from the bottom edge as the visitor reaches the end. */
+
+main > section {
+  position:relative;
+  z-index:1;
+}
+
+:focus-visible {
+  outline:2px solid #B79A6A;
+  outline-offset:4px;
+}
+
+.container {
+  max-width:var(--container);
+  width:min(calc(100% - 2rem), var(--container));
+}
+
+body {
+  line-height:1.65;
+  letter-spacing:.01em;
+}
+
+section {
+  padding:clamp(4.5rem,7vw,7.5rem) 0;
+}
+
+@media(max-width:900px) {
+  .container {
+    width:min(calc(100% - 3rem),var(--container));
+  }
+}
+
+@media(max-width:600px) {
+  section {
+    padding:5.2rem 0;
+  }
+}
+
+@media(max-width:600px) {
+  .container {
+    width:calc(100% - 2rem);
+  }
+}
+
+/* Anchor sections beneath the fixed navigation instead of reserving a gap. */
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+section[id] {
+  scroll-margin-top: 0;
+}
+
+/* ================================================================
+   FINAL SCROLL LAYERING — preserve the original full-width header.
+   The header never changes position, size, shape or navigation layout.
+   Main-page sections stack above the footer; the footer reveals last.
+   ================================================================ */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep every page section above the footer reveal layer. */
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* LI DYNASTY — refined editorial typography system */
+
+:root {
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+}
+
+.eyebrow {
+  font-family:'DM Sans',Arial,sans-serif;
+}
+
+body {
+  font-family:'DM Sans',Arial,sans-serif;
+  font-weight:400;
+  letter-spacing:.005em;
+}
+
+/* FINAL REFINEMENT — quiet, minimal editorial typography and tone-matched nav */
+
+:root {
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+  --ivory:#F5F4F0;
+  --navy:#001E3D;
+}
+
+body {
+  font-family:'DM Sans',Arial,sans-serif;
+  font-weight:400;
+  letter-spacing:.005em;
+}
+
+h1 {
+  font-family:var(--serif)!important;
+  font-weight:400;
+  letter-spacing:-.018em;
+}
+
+h2 {
+  font-family:var(--serif)!important;
+  font-weight:400;
+  letter-spacing:-.018em;
+}
+
+h3 {
+  font-family:var(--serif)!important;
+  font-weight:400;
+  letter-spacing:-.018em;
+}
+
+h2 {
+  line-height:1.02;
+  letter-spacing:-.025em;
+}
+
+.eyebrow {
+  font-family:'DM Sans',Arial,sans-serif!important;
+}
+
+/* THE LI DYNASTY — refined fixed navigation */
+
+:root {
+  --li-nav-height: 5.25rem;
+}
+
+/* Content clearance: every main section begins below the fixed navigation.
+   The hero retains its designed full-bleed image, with its copy already inset. */
+
+html {
+  scroll-padding-top: var(--li-nav-height) !important;
+}
+
+section[id] {
+  scroll-margin-top: var(--li-nav-height) !important;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --li-nav-height: 4.5rem;
+  }
+}

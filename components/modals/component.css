@@ -1,0 +1,302 @@
+/* Booking modal, forms, and portfolio lightbox styles. */
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:#001E3Db8;
+  backdrop-filter:blur(8px);
+  display:grid;
+  place-items:center;
+  padding:1rem;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+
+.modal.open {
+  opacity:1;
+  visibility:visible;
+}
+
+.modal-panel {
+  width:min(100%,38rem);
+  max-height:92vh;
+  overflow:auto;
+  background:var(--ivory);
+  border:1px solid var(--ant);
+  padding:3rem;
+  position:relative;
+}
+
+.modal-close {
+  position:absolute;
+  right:1.2rem;
+  top:1rem;
+  border:0;
+  background:none;
+  font-size:1.8rem;
+  color:var(--navy);
+}
+
+.modal-panel h2 {
+  font-size:3.6rem;
+  margin:1rem 0;
+}
+
+.form-intro {
+  font:italic 1.2rem var(--serif);
+}
+
+form label {
+  display:block;
+  font-size:.66rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin:1rem 0;
+}
+
+form input {
+  display:block;
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--taupe);
+  border-radius:0;
+  background:transparent;
+  padding:.7rem 0;
+  color:var(--navy);
+  outline-offset:3px;
+  font-size:.9rem;
+  text-transform:none;
+  letter-spacing:0;
+}
+
+form select {
+  display:block;
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--taupe);
+  border-radius:0;
+  background:transparent;
+  padding:.7rem 0;
+  color:var(--navy);
+  outline-offset:3px;
+  font-size:.9rem;
+  text-transform:none;
+  letter-spacing:0;
+}
+
+form textarea {
+  display:block;
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--taupe);
+  border-radius:0;
+  background:transparent;
+  padding:.7rem 0;
+  color:var(--navy);
+  outline-offset:3px;
+  font-size:.9rem;
+  text-transform:none;
+  letter-spacing:0;
+}
+
+form textarea {
+  resize:vertical;
+}
+
+form .pill-btn {
+  margin-top:1rem;
+}
+
+.form-note {
+  font-size:.65rem;
+  color:#001E3D;
+}
+
+.success-view {
+  padding:2rem 0;
+}
+
+.success-view p {
+  margin-bottom:2rem;
+}
+
+.lightbox {
+  position:fixed;
+  z-index:180;
+  inset:0;
+  background:#001E3DEF;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:4rem 2rem;
+  opacity:0;
+  visibility:hidden;
+  transition:.25s;
+}
+
+.lightbox.open {
+  opacity:1;
+  visibility:visible;
+}
+
+.lightbox figure {
+  height:100%;
+  width:min(70vw,60rem);
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.lightbox img {
+  height:calc(100% - 2rem);
+  object-fit:contain;
+}
+
+.lightbox video {
+  height:calc(100% - 2rem);
+  object-fit:contain;
+}
+
+.lightbox figcaption {
+  color:var(--champ);
+  font:italic 1.2rem var(--serif);
+  padding-top:.5rem;
+}
+
+.lb-close {
+  background:none;
+  border:0;
+  color:var(--champ);
+  font-size:2.5rem;
+}
+
+.lb-prev {
+  background:none;
+  border:0;
+  color:var(--champ);
+  font-size:2.5rem;
+}
+
+.lb-next {
+  background:none;
+  border:0;
+  color:var(--champ);
+  font-size:2.5rem;
+}
+
+.lb-close {
+  position:absolute;
+  right:2rem;
+  top:1rem;
+}
+
+.lb-prev {
+  font-size:3rem;
+}
+
+.lb-next {
+  font-size:3rem;
+}
+
+.no-scroll {
+  overflow:hidden;
+}
+
+@media(max-width:600px) {
+  .modal-panel {
+    padding:2.3rem 1.4rem;
+  }
+}
+
+@media(max-width:600px) {
+  .modal-panel h2 {
+    font-size:3rem;
+  }
+}
+
+@media(max-width:600px) {
+  .lightbox {
+    padding:3.5rem .4rem;
+  }
+}
+
+@media(max-width:600px) {
+  .lightbox figure {
+    width:78vw;
+  }
+}
+
+@media(max-width:600px) {
+  .lb-prev {
+    font-size:2rem;
+  }
+}
+
+@media(max-width:600px) {
+  .lb-next {
+    font-size:2rem;
+  }
+}
+
+.modal {
+  background:rgba(0,30,61,.82);
+  backdrop-filter:blur(10px);
+}
+
+.modal-panel {
+  background:#F7F5F0;
+  border:1px solid #B79A6A;
+  border-radius:0;
+}
+
+.modal-panel h2 {
+  font-size:4rem;
+}
+
+form input {
+  border-bottom:1px solid #BEB7A7;
+}
+
+form select {
+  border-bottom:1px solid #BEB7A7;
+}
+
+form textarea {
+  border-bottom:1px solid #BEB7A7;
+}
+
+.lightbox {
+  background:rgba(0,30,61,.97);
+}
+
+.lightbox video {
+  width:100%;
+}
+
+.lb-close {
+  color:#E9E5DC;
+}
+
+.lb-prev {
+  color:#E9E5DC;
+}
+
+.lb-next {
+  color:#E9E5DC;
+}
+
+@media(max-width:600px) {
+  .modal-panel {
+    padding:2.3rem 1.3rem;
+  }
+}
+
+@media(max-width:600px) {
+  .modal-panel h2 {
+    font-size:3.2rem;
+  }
+}

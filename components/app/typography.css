@@ -1,0 +1,112 @@
+/* Cormorant Garamond adds editorial character; Manrope keeps the system readable. */
+
+body {
+  font-family:var(--sans)!important;
+  font-weight:300;
+  line-height:1.7;
+}
+
+#app * {
+  font-family:var(--sans)!important;
+}
+
+#app p {
+  font-family:var(--sans)!important;
+  font-weight:300!important;
+  line-height:1.75!important;
+}
+
+#app .lead,
+#app .section-intro {
+  font-weight:400!important;
+}
+
+#app h1,
+#app h1 *,
+#app h2,
+#app h2 *,
+#app h3,
+#app h3 *,
+#app h4,
+#app h4 *,
+#app h5,
+#app h5 *,
+#app h6,
+#app h6 * {
+  font-family:var(--serif)!important;
+  font-style:normal!important;
+  font-weight:400!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+
+#app h1 em,
+#app h2 em,
+#app h3 em,
+#app h4 em,
+#app h5 em,
+#app h6 em {
+  font-family:var(--serif)!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  letter-spacing:.012em!important;
+  text-transform:none!important;
+}
+
+#app .hero-tagline,
+#app .wordmark,
+#app .watermark,
+#app .ticker-content,
+#app blockquote {
+  font-family:var(--serif)!important;
+}
+
+#app .hero-tagline,
+#app blockquote {
+  font-style:italic!important;
+  font-weight:400!important;
+}
+
+#app .hero-editorial h1 > span,
+#app .hero-editorial h1 > em {
+  font-size:inherit!important;
+  line-height:inherit!important;
+}
+
+#app .hero-editorial h1 > em {
+  font-family:var(--serif)!important;
+  font-style:italic!important;
+  font-weight:400!important;
+  text-transform:none!important;
+}
+
+#app .desktop-nav,
+#app .desktop-nav *,
+#app #menuOverlay,
+#app #menuOverlay *,
+#app .menu-trigger {
+  font-family:var(--sans)!important;
+  font-weight:400!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+}
+
+#app button,
+#app .pill-btn,
+#app .pill-btn * {
+  font-family:var(--sans)!important;
+  font-weight:400!important;
+}
+
+#app .eyebrow,
+#app label,
+#app small,
+#app .clock,
+#app .photo-caption,
+#app .hero-booking,
+#app .hero-bottom {
+  font-family:var(--sans)!important;
+  font-weight:400!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
