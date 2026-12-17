@@ -11,6 +11,8 @@ modules.app.init();
 modules.header.init();
 modules.navigation.init();
 modules.modals.init();
+modules.reel?.init();
+modules.chat?.init();
 modules.portfolio.init();
 modules.schedule.init();
 modules.reviews.init();

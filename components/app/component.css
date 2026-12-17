@@ -1,17 +1,19 @@
 /* Application-wide design tokens, reset rules, shared layout, and global refinements. */
 
+
 :root {
-  --navy:#001E3D;
-  --navy-deep:#001E3D;
-  --navy-soft:#001E3D;
+  --navy:#000814;
+  --navy-deep:#000814;
+  --navy-soft:#000814;
   --champ:#E7E2CE;
   --ivory:#F5F4F0;
   --gold:#D4A55A;
   --ant:#8C6D2E;
-  --blue:#001E3D;
+  --blue:#000814;
   --taupe:#BEB7A7;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Manrope',Arial,sans-serif;
+  --serif:'Inter',Arial,sans-serif;
+  --script:'Bodoni Moda',Didot,Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
   --container:88rem;
 }
 
@@ -346,16 +348,17 @@ em {
 }
 
 :root {
-  --navy:#001E3D;
+  --navy:#000814;
   --champ:#E9E5DC;
   --ivory:#F7F5F0;
   --gold:#B79A6A;
   --ant:#8B7350;
-  --blue:#001E3D;
+  --blue:#000814;
   --taupe:#C8C0B3;
   --ink:var(--navy);
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Manrope',Arial,sans-serif;
+  --serif:'Inter',Arial,sans-serif;
+  --script:'Bodoni Moda',Didot,Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
   --container:90rem;
 }
 
@@ -550,8 +553,9 @@ main > section {
 /* LI DYNASTY — refined editorial typography system */
 
 :root {
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Manrope',Arial,sans-serif;
+  --serif:'Inter',Arial,sans-serif;
+  --script:'Bodoni Moda',Didot,Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
 }
 
 .eyebrow {
@@ -567,10 +571,11 @@ body {
 /* FINAL REFINEMENT — quiet, minimal editorial typography and tone-matched nav */
 
 :root {
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Manrope',Arial,sans-serif;
+  --serif:'Inter',Arial,sans-serif;
+  --script:'Bodoni Moda',Didot,Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
   --ivory:#F5F4F0;
-  --navy:#001E3D;
+  --navy:#000814;
 }
 
 body {

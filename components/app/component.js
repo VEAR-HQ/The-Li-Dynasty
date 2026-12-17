@@ -13,14 +13,12 @@ window.components.renderApp = function (data) {
         ${this.renderHero(data.hero)}
         ${this.renderTicker()}
         ${this.renderAbout(data.stats)}
-        ${this.renderPillBand(data.pillBand)}
         ${this.renderServices(data.services, data.portfolio)}
         ${this.renderWardrobe(data.wardrobe)}
         ${this.renderPortfolio(data.portfolioTabs)}
         ${this.renderSchedule()}
-        ${this.renderReviews()}
+        ${this.renderReviews(data.testimonials)}
       </main>
-      ${this.renderReviews()}
       ${this.renderFooter(data.footer)}
       ${this.renderBookingModal()}
       ${this.renderLightbox()}

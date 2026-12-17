@@ -4,7 +4,7 @@ window.components.renderSchedule = function () {
       <section class="schedule section-ivory" id="schedule">
         <div class="container">
           <p class="eyebrow reveal">05 / THE COURT CALENDAR</p>
-          <h2 class="reveal">Save the <em>date.</em></h2>
+          <h2 class="reveal">Catch her <em>live.</em></h2>
           <div class="schedule-layout">
             <div class="calendar-panel reveal">
               <div class="filters" id="filters">

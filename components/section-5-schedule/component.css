@@ -132,7 +132,7 @@
   font-size:.62rem;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:#001E3D;
+  color:#000814;
 }
 
 .event h3 {
@@ -335,4 +335,49 @@
   font-family:'Cormorant Garamond',Georgia,serif!important;
   font-weight:400;
   letter-spacing:-.025em;
+}
+
+/* Calendar states and the empty event list. */
+.calendar-grid button.calendar-day {
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.calendar-grid button.calendar-day:hover:not(.selected) {
+  background: rgba(139, 115, 80, .12);
+}
+.calendar-grid button.calendar-day:focus-visible {
+  outline: 2px solid #8B7350;
+  outline-offset: 2px;
+}
+.calendar-grid button.past:not(.has-event) {
+  opacity: .45;
+}
+.calendar-grid button.has-event {
+  font-weight: 600;
+}
+.calendar-grid button.selected .dot {
+  background: var(--champ);
+}
+.event-past {
+  opacity: .55;
+}
+.event-empty {
+  padding: 1.3rem 0;
+  border-bottom: 1px solid #C8C0B3;
+}
+.event-empty p {
+  margin: 0 0 1rem;
+  color: var(--navy);
+}
+.events-book {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #8B7350;
+  font-size: .68rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .3em;
 }

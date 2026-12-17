@@ -4,7 +4,7 @@ window.components.renderAbout = function (stats) {
       <section class="about section-cream" id="about">
         <div class="container about-grid">
           <div class="about-photo reveal">
-            <img src="assets/house/house-portrait.png" alt="Editorial portrait of a model in a monochrome abstract outfit">
+            <img src="assets/house/house-portrait-tulle.jpg" alt="Studio portrait in a black couture gown, its tulle train swept in a wide circle between two studio lights">
             <span class="photo-caption">THE HOUSE · CAPE TOWN</span>
           </div>
           <div class="about-copy reveal">
@@ -17,7 +17,7 @@ window.components.renderAbout = function (stats) {
               ${stats.map((item) => `<div><strong data-count="${item.count}">0</strong><span>${item.label}</span></div>`).join('')}
             </div>
             <blockquote>“The court is in session. Bring your best tiara.”</blockquote>
-            <small class="placeholder-note">[PERFORMER NAME] · Founder &amp; Creative Director</small>
+            <small class="placeholder-note">${window.siteSettings?.performerName ? `${window.siteSettings.performerName} · ` : ''}Founder &amp; Creative Director</small>
           </div>
         </div>
       </section>

@@ -29,7 +29,7 @@
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg,rgba(0,30,61,.08),rgba(0,30,61,.88));
+  background:linear-gradient(180deg,rgba(0,8,20,.08),rgba(0,8,20,.88));
   z-index:-1;
 }
 
@@ -134,7 +134,7 @@
 }
 
 .service-card:after {
-  background:linear-gradient(180deg,rgba(0,30,61,.02) 20%,rgba(0,30,61,.18) 45%,rgba(0,30,61,.9) 100%);
+  background:linear-gradient(180deg,rgba(0,8,20,.02) 20%,rgba(0,8,20,.18) 45%,rgba(0,8,20,.9) 100%);
 }
 
 .service-card img {
@@ -358,7 +358,7 @@
 
 .offering-service-tags span {
   padding:.25rem .55rem;
-  border:1px solid rgba(0,30,61,.35);
+  border:1px solid rgba(0,8,20,.35);
   color:var(--navy);
   font-size:.55rem;
   letter-spacing:.08em;
@@ -386,7 +386,7 @@
   overflow:hidden;
   border-radius:16px;
   background:var(--navy);
-  box-shadow:0 1rem 2.5rem rgba(0,30,61,.07);
+  box-shadow:0 1rem 2.5rem rgba(0,8,20,.07);
 }
 
 .offering-card img {
@@ -460,7 +460,7 @@
   width:100%;
   aspect-ratio:1;
   overflow:hidden;
-  border:1px solid rgba(0,30,61,.15);
+  border:1px solid rgba(0,8,20,.15);
   border-radius:50%;
   background:#F5F4F0;
 }
@@ -979,6 +979,33 @@
   font-family:'DM Sans',Arial,sans-serif!important;
 }
 
+/* Keep the first two offering subheadings centered; retain the atelier/third alignment. */
+.offering-service-copy:not([data-offering-index="2"]) .offering-service-meta,
+.offering-expanded .offering-service-copy:not([data-offering-index="2"]) .offering-service-meta {
+  justify-content:center;
+  width:100%;
+  text-align:center;
+}
+
+.offering-service-copy:not([data-offering-index="2"]) .offering-subtext,
+.offering-expanded .offering-service-copy:not([data-offering-index="2"]) .offering-subtext {
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.offering-service-copy:not([data-offering-index="2"]) .offering-service-tags,
+.offering-expanded .offering-service-copy:not([data-offering-index="2"]) .offering-service-tags {
+  justify-content:center;
+  width:100%;
+}
+
+.offering-service-copy[data-offering-index="2"] .offering-service-meta,
+.offering-service-copy[data-offering-index="2"] .offering-subtext,
+.offering-service-copy[data-offering-index="2"] .offering-service-tags {
+  text-align:left;
+}
+
 .offering-service-tags {
   font-family:'DM Sans',Arial,sans-serif!important;
 }
@@ -989,4 +1016,83 @@
 
 .services .offering-fixed-label {
   top: 7rem !important;
+}
+
+/* The site-wide "#app p { max-width:68ch }" capped this label and pinned it left. */
+#app .offering-service-meta {
+  max-width:none;
+}
+
+/* Atelier "coming soon" teaser (replaces the gown while the collection is unreleased) */
+#app .offering-teaser {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(30vw,26rem);
+  height:min(62vh,34rem);
+}
+#app .offering-teaser-frame {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.15rem;
+  width:100%;
+  height:100%;
+  border:1px solid rgba(0,8,20,.18);
+  text-align:center;
+}
+#app .offering-teaser-frame::before {
+  content:"";
+  position:absolute;
+  inset:.7rem;
+  border:1px solid rgba(156,122,69,.28);
+  pointer-events:none;
+}
+#app .offering-teaser-eyebrow,
+#app .offering-teaser-note {
+  font-family:'Inter',Arial,sans-serif!important;
+  font-size:.62rem!important;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:#9C7A45;
+}
+#app .offering-teaser-note { color:rgba(0,8,20,.55); }
+#app .offering-teaser-title {
+  font-family:'Bodoni Moda',Georgia,serif!important;
+  font-variation-settings:'opsz' 28;
+  font-weight:400!important;
+  font-size:clamp(2.4rem,4.4vw,4rem)!important;
+  line-height:1!important;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+  color:#000814;
+}
+#app .offering-teaser-title em,
+#app .offering-teaser-title em * {
+  font-style:italic!important;
+  text-transform:none!important;
+}
+#app .offering-teaser-rule {
+  width:2.5rem;
+  height:1px;
+  background:#9C7A45;
+}
+@media(max-width:860px) {
+  #app .offering-teaser { width:min(78vw,22rem); height:min(38vh,20rem); }
+}
+#app .offering-teaser-title {
+  font-size:clamp(1.8rem,2.9vw,2.7rem)!important;
+  white-space:nowrap;
+}
+#app .offering-teaser-title em,
+#app .offering-teaser-title em * {
+  font-family:'Bodoni Moda',Georgia,serif!important;
+  font-variation-settings:'opsz' 28;
+}
+@media(min-width:861px) { #app .offering-teaser { width:min(26vw,22rem); height:min(56vh,30rem); } }
+@media(max-width:860px) {
+  #app .offering-teaser { width:min(82vw,20rem); height:min(30vh,15rem); }
+  #app .offering-teaser-frame { gap:.8rem; padding:0 1.25rem; }
 }

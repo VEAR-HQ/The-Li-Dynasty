@@ -1,0 +1,15 @@
+# Raw ballroom camera originals: kept locally, too large for GitHub.
+# The site plays the compressed copies in assets/performance/web/.
+assets/performance/VLAM__V1-0297.mp4
+assets/performance/VLAM__V1-0316.mp4
+assets/performance/VLAM__V1-0317.mp4
+assets/performance/VLAM__V1-0318.mp4
+assets/performance/VLAM__V1-0319.mp4
+assets/performance/VLAM_2__V1-0004.mp4
+assets/performance/VLAM_2__V1-0016.mp4
+assets/performance/VLAM_2__V1-0026.mp4
+
+# OS and editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store

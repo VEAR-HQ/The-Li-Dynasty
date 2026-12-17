@@ -1,81 +1,130 @@
 /* Event list, calendar rendering, and schedule controls. */
 (() => {
-  const { $, $$ } = window.LiDynasty;
-  let selectedFilter = 'all';
-  let monthCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  let eventPageIndex = 0;
+  const { $, $$, escapeHtml: esc } = window.LiDynasty;
   const EVENTS_PER_PAGE = 3;
+  const DAY_NAMES = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 
-  // Event filtering
-  function getFilteredEvents() {
-    return window.__siteData.schedule.filter((event) => {
-      if (selectedFilter === 'all') return true;
-      return event.service === selectedFilter;
-    });
+  let selectedFilter = 'all';
+  let selectedDate = '';
+  let monthCursor = startOfMonth(new Date());
+  let eventPageIndex = 0;
+
+  // Dates are stored as YYYY-MM-DD and treated as local calendar days (no UTC shift).
+  function parseDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d);
   }
+  function toIso(date) {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  }
+  function startOfMonth(date) {
+    return new Date(date.getFullYear(), date.getMonth(), 1);
+  }
+  function todayIso() {
+    return toIso(new Date());
+  }
+
+  function matchesFilter(event) {
+    return selectedFilter === 'all' || event.service === selectedFilter;
+  }
+  // The list shows the selected day, or otherwise every upcoming event in date order.
+  function getListedEvents() {
+    const today = todayIso();
+    return window.__siteData.schedule
+      .filter(matchesFilter)
+      .filter((event) => (selectedDate ? event.date === selectedDate : event.date >= today))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  }
+
   function renderEventList() {
     const list = $('#eventList');
-    if (!list) return;
-    const events = getFilteredEvents();
-    const start = eventPageIndex * EVENTS_PER_PAGE;
-    const visibleEvents = events.slice(start, start + EVENTS_PER_PAGE);
+    const heading = $('#eventHeading');
     const moreButton = $('#eventsMore');
-    list.innerHTML = visibleEvents.map((event) => `
-      <article class="event">
-        <div class="event-date">${new Date(event.date).getDate()}</div>
-        <div>
-          <small>${new Date(event.date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase()}</small>
-          <h3>${event.title}</h3>
-          <p>${event.service} · ${event.time}</p>
-          <span>${event.venue}</span>
-        </div>
-      </article>
-    `).join('');
+    if (!list) return;
+    const events = getListedEvents();
+    const pageCount = Math.ceil(events.length / EVENTS_PER_PAGE);
+    const visibleEvents = events.slice(eventPageIndex * EVENTS_PER_PAGE, (eventPageIndex + 1) * EVENTS_PER_PAGE);
+
+    if (heading) {
+      heading.textContent = selectedDate
+        ? parseDate(selectedDate).toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()
+        : 'UPCOMING DATES';
+    }
+
+    if (!events.length) {
+      list.innerHTML = `
+        <div class="event-empty">
+          <p>${selectedDate ? 'No public events on this date — it may be free for a private booking.' : 'New dates are announced soon.'}</p>
+          <button type="button" class="events-book" data-book-date="${selectedDate}">${selectedDate ? 'Enquire about this date' : 'Book a private date'} <span aria-hidden="true">&rarr;</span></button>
+        </div>`;
+    } else {
+      list.innerHTML = visibleEvents.map((event) => {
+        const date = parseDate(event.date);
+        return `
+          <article class="event${event.date < todayIso() ? ' event-past' : ''}">
+            <div class="event-date">${date.getDate()}</div>
+            <div>
+              <small>${date.toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' }).toUpperCase()}</small>
+              <h3>${esc(event.title)}</h3>
+              <p>${esc(event.service)} · ${esc(event.time)}</p>
+              <span>${esc(event.venue)}</span>
+            </div>
+          </article>`;
+      }).join('');
+    }
     list.setAttribute('aria-busy', 'false');
+
+    list.querySelector('[data-book-date]')?.addEventListener('click', (e) => {
+      const date = e.currentTarget.dataset.bookDate;
+      window.LiDynasty.modules.modals.openBooking('', date && date >= todayIso() ? date : '');
+    });
+
     if (moreButton) {
-      moreButton.hidden = events.length === 0;
-      moreButton.textContent = eventPageIndex < Math.ceil(events.length / EVENTS_PER_PAGE) - 1
-        ? 'See more'
-        : 'Return to today';
+      moreButton.hidden = pageCount <= 1 && !selectedDate;
+      if (selectedDate) moreButton.textContent = 'Show all upcoming dates';
+      else moreButton.textContent = eventPageIndex < pageCount - 1 ? 'See more' : 'Back to the first dates';
     }
   }
 
-  // Monthly calendar
   function renderCalendar() {
     const monthLabel = $('#monthLabel');
     const calendarGrid = $('#calendarGrid');
     if (!monthLabel || !calendarGrid) return;
 
-    const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(monthCursor);
-    monthLabel.textContent = monthName;
+    monthLabel.textContent = new Intl.DateTimeFormat('en-ZA', { month: 'long', year: 'numeric' }).format(monthCursor);
 
-    const firstDay = new Date(monthCursor.getFullYear(), monthCursor.getMonth(), 1);
-    const totalDays = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 0).getDate();
-    const leadingDays = (firstDay.getDay() + 6) % 7;
-    const days = [];
+    const year = monthCursor.getFullYear();
+    const month = monthCursor.getMonth();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+    const leadingDays = (new Date(year, month, 1).getDay() + 6) % 7;
+    const today = todayIso();
+    const eventsByDate = new Map();
+    window.__siteData.schedule.filter(matchesFilter).forEach((event) => {
+      eventsByDate.set(event.date, (eventsByDate.get(event.date) || 0) + 1);
+    });
 
-    for (let i = 0; i < leadingDays; i += 1) days.push('');
-    for (let day = 1; day <= totalDays; day += 1) days.push(day);
-
-    const today = new Date();
-    const isCurrentMonth = today.getFullYear() === monthCursor.getFullYear()
-      && today.getMonth() === monthCursor.getMonth();
-    const eventDates = new Set(getFilteredEvents()
-      .map((event) => new Date(event.date))
-      .filter((date) => date.getFullYear() === monthCursor.getFullYear() && date.getMonth() === monthCursor.getMonth())
-      .map((date) => date.getDate()));
-
-    calendarGrid.innerHTML = days.map((day) => {
-      if (!day) return '<span class="calendar-empty"></span>';
+    const cells = DAY_NAMES.map((name) => `<span class="day-name" aria-hidden="true">${name}</span>`);
+    for (let i = 0; i < leadingDays; i += 1) cells.push('<span class="calendar-empty"></span>');
+    for (let day = 1; day <= totalDays; day += 1) {
+      const iso = toIso(new Date(year, month, day));
+      const count = eventsByDate.get(iso) || 0;
       const classes = ['calendar-day'];
-      if (eventDates.has(Number(day))) classes.push('has-event');
-      if (isCurrentMonth && Number(day) === today.getDate()) classes.push('today');
-      const active = classes.join(' ');
-      return `<button type="button" class="${active}" data-date="${day}">${day}</button>`;
-    }).join('');
+      if (count) classes.push('has-event');
+      if (iso === today) classes.push('today');
+      if (iso === selectedDate) classes.push('selected');
+      if (iso < today) classes.push('past');
+      const label = parseDate(iso).toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long' })
+        + (count ? `, ${count} event${count > 1 ? 's' : ''}` : '');
+      cells.push(`<button type="button" class="${classes.join(' ')}" data-date="${iso}" aria-label="${label}" aria-pressed="${iso === selectedDate}">${day}${count ? '<span class="dot" aria-hidden="true"></span>' : ''}</button>`);
+    }
+    calendarGrid.innerHTML = cells.join('');
   }
 
-  // Calendar controls
+  function refresh() {
+    renderCalendar();
+    renderEventList();
+  }
+
   function initSchedule() {
     const eventList = $('#eventList');
     const moreButton = $('#eventsMore');
@@ -87,26 +136,19 @@
     };
 
     moreButton?.addEventListener('click', () => {
-      const eventCount = getFilteredEvents().length;
-      const lastPage = Math.max(0, Math.ceil(eventCount / EVENTS_PER_PAGE) - 1);
-      if (eventPageIndex >= lastPage) {
-        const today = new Date();
-        monthCursor = new Date(today.getFullYear(), today.getMonth(), 1);
-        selectedFilter = 'all';
+      cancelEventListTransition();
+      if (selectedDate) {
+        selectedDate = '';
         eventPageIndex = 0;
-        $$('#filters button').forEach((button) => {
-          button.classList.toggle('active', button.dataset.filter === 'all');
-        });
-        renderCalendar();
-        renderEventList();
+        refresh();
         return;
       }
-
+      const lastPage = Math.max(0, Math.ceil(getListedEvents().length / EVENTS_PER_PAGE) - 1);
       moreButton.disabled = true;
       eventList?.classList.add('is-transitioning');
       eventList?.setAttribute('aria-busy', 'true');
       eventTransitionTimer = setTimeout(() => {
-        eventPageIndex += 1;
+        eventPageIndex = eventPageIndex >= lastPage ? 0 : eventPageIndex + 1;
         renderEventList();
         requestAnimationFrame(() => {
           eventList?.classList.remove('is-transitioning');
@@ -115,21 +157,22 @@
       }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240);
     });
 
-    $('#prevMonth')?.addEventListener('click', () => {
+    $('#calendarGrid')?.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-date]');
+      if (!button) return;
       cancelEventListTransition();
-      monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1);
+      selectedDate = selectedDate === button.dataset.date ? '' : button.dataset.date;
       eventPageIndex = 0;
-      renderCalendar();
-      renderEventList();
+      refresh();
     });
 
-    $('#nextMonth')?.addEventListener('click', () => {
+    const shiftMonth = (delta) => {
       cancelEventListTransition();
-      monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1);
-      eventPageIndex = 0;
+      monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + delta, 1);
       renderCalendar();
-      renderEventList();
-    });
+    };
+    $('#prevMonth')?.addEventListener('click', () => shiftMonth(-1));
+    $('#nextMonth')?.addEventListener('click', () => shiftMonth(1));
 
     $$('.filters button').forEach((button) => {
       button.addEventListener('click', () => {
@@ -137,15 +180,15 @@
         selectedFilter = button.dataset.filter;
         eventPageIndex = 0;
         $$('.filters button').forEach((filterButton) => {
-          filterButton.classList.toggle('active', filterButton === button);
+          const active = filterButton === button;
+          filterButton.classList.toggle('active', active);
+          filterButton.setAttribute('aria-pressed', String(active));
         });
-        renderCalendar();
-        renderEventList();
+        refresh();
       });
     });
 
-    renderCalendar();
-    renderEventList();
+    refresh();
   }
 
   window.LiDynasty.modules.schedule = { init: initSchedule };

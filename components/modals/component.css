@@ -4,7 +4,7 @@
   position:fixed;
   inset:0;
   z-index:150;
-  background:#001E3Db8;
+  background:#000814b8;
   backdrop-filter:blur(8px);
   display:grid;
   place-items:center;
@@ -111,7 +111,7 @@ form .pill-btn {
 
 .form-note {
   font-size:.65rem;
-  color:#001E3D;
+  color:#000814;
 }
 
 .success-view {
@@ -126,7 +126,7 @@ form .pill-btn {
   position:fixed;
   z-index:180;
   inset:0;
-  background:#001E3DEF;
+  background:#000814EF;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -243,7 +243,7 @@ form .pill-btn {
 }
 
 .modal {
-  background:rgba(0,30,61,.82);
+  background:rgba(0,8,20,.82);
   backdrop-filter:blur(10px);
 }
 
@@ -270,7 +270,7 @@ form textarea {
 }
 
 .lightbox {
-  background:rgba(0,30,61,.97);
+  background:rgba(0,8,20,.97);
 }
 
 .lightbox video {
@@ -300,3 +300,20 @@ form textarea {
     font-size:3.2rem;
   }
 }
+
+/* Enquiry form: spam trap and error message. */
+.form-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.form-error:empty { display: none; }
+.form-error {
+  margin: .25rem 0 0;
+  color: #b3261e;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.form-error a { color: inherit; text-decoration: underline; }

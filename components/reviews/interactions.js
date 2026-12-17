@@ -1,38 +1,41 @@
-/* Session-only review preview submission. */
+/* Review submission: sent to the house for approval, never published automatically. */
 (() => {
-  const { $, $$ } = window.LiDynasty;
-
-  // Review preview form
   function initReviews() {
     const form = document.getElementById('reviewForm');
-    const list = document.getElementById('reviewsList');
     const feedback = document.getElementById('reviewFeedback');
-    if (!form || !list) return;
-    form.addEventListener('submit', (event) => {
+    const submit = document.getElementById('reviewSubmit');
+    if (!form) return;
+    const submitLabel = submit?.innerHTML;
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (form.elements._gotcha?.value) return; // spam honeypot
       const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const message = String(data.get('message') || '').trim();
-      const rating = Math.max(1, Math.min(5, Number(data.get('rating')) || 5));
-      if (!name || !message) {
+      const fields = {
+        name: String(data.get('name') || '').trim(),
+        occasion: String(data.get('context') || '').trim(),
+        rating: `${Math.max(1, Math.min(5, Number(data.get('rating')) || 5))} / 5`,
+        review: String(data.get('message') || '').trim()
+      };
+      if (!fields.name || !fields.review) {
         if (feedback) feedback.textContent = 'Please complete your name and review.';
         return;
       }
-      document.getElementById('reviewEmpty')?.remove();
-      const card = document.createElement('article');
-      card.className = 'review-card';
-      const stars = document.createElement('span');
-      stars.className = 'review-stars';
-      stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-      const copy = document.createElement('p');
-      copy.textContent = '“' + message + '”';
-      const meta = document.createElement('small');
-      meta.className = 'review-meta';
-      meta.textContent = name;
-      card.append(stars, copy, meta);
-      list.prepend(card);
-      form.reset();
-      if (feedback) feedback.textContent = 'Preview added for this session. Connect a review backend to publish it.';
+      if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
+      try {
+        const mode = await window.LiDynasty.sendForm(`New review from ${fields.name}`, fields);
+        form.reset();
+        if (feedback) {
+          feedback.textContent = mode === 'mailto'
+            ? 'Your email app should now open with your review. Press send there — thank you.'
+            : 'Thank you. Your review has been sent to the house and will appear once approved.';
+        }
+      } catch (error) {
+        console.error(error);
+        if (feedback) feedback.textContent = 'Sorry, your review could not be sent. Please try again.';
+      } finally {
+        if (submit) { submit.disabled = false; submit.innerHTML = submitLabel; }
+      }
     });
   }
 

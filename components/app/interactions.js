@@ -74,60 +74,16 @@
     window.__liDynastyLenisInitialized = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const lenis = new window.Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false });
+    // Weighted, glassy scroll: a low lerp gives the long, settled glide used on editorial sites.
+    const lenis = new window.Lenis({ autoRaf: false, smoothWheel: true, syncTouch: false, lerp: 0.085, wheelMultiplier: 0.9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
     window.__liDynastyLenis = lenis;
   }
+  // Scroll-linked effects now live in components/app/motion.js (GSAP ScrollTrigger + Lenis).
   function initScrollEffects() {
-    const scrollTargets = document.querySelectorAll('.hero-video, .hero-copy, .about-photo, .service-card, .portfolio-item, .calendar-panel, .event');
-
-    scrollTargets.forEach((element, index) => {
-      element.classList.add('scroll-lift');
-      const speed = 0.14 + (index % 5) * 0.05;
-      element.dataset.speed = String(speed);
-    });
-
-    let ticking = false;
-    const updateScrollEffects = () => {
-      const viewportHeight = window.innerHeight;
-
-      scrollTargets.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        const distance = rect.top - viewportHeight * 0.25;
-        const speed = Number(element.dataset.speed || 0.2);
-        const offset = distance * speed * -0.14;
-        const scale = element.matches('.hero-video') ? 1.08 + (Math.max(0, 1 - Math.abs(rect.top) / viewportHeight) * 0.06) : 1;
-        const preservesMediaClarity = element.matches('.hero-video, .about-photo, .service-card, .portfolio-item');
-        const opacity = preservesMediaClarity
-          ? 1
-          : Math.min(1, Math.max(0.92, 1 - Math.abs(rect.top) / (viewportHeight * 1.4)));
-
-        if (element.matches('.hero-video')) {
-          element.style.transform = `translate3d(0, ${offset}px, 0) scale(${scale})`;
-        } else if (element.matches('.hero-copy')) {
-          element.style.transform = `translate3d(0, ${offset * 0.7}px, 0)`;
-        } else {
-          element.style.transform = `translate3d(0, ${offset}px, 0)`;
-        }
-
-        element.style.opacity = opacity.toFixed(3);
-      });
-
-      ticking = false;
-    };
-
-    const requestTick = () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollEffects);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', requestTick, { passive: true });
-    window.addEventListener('resize', requestTick);
-    requestTick();
+    window.LiDynasty.modules.motion?.init();
   }
 
   window.LiDynasty.modules.app = {

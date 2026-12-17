@@ -197,10 +197,10 @@
           scrollTrigger: {
             trigger: stage,
             start: () => `top ${navHeight()}`,
-            end: () => `+=${window.innerHeight * 10}`,
+            end: () => `+=${window.innerHeight * 6.5}`,
             pin: true,
             pinSpacing: true,
-            scrub: 1.5,
+            scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onRefresh: () => {
@@ -277,8 +277,8 @@
             duration: 0.2,
             ease: 'power2.inOut',
             immediateRender: false
-          }, 1.42);
-        addCopyIn(1, 1.52);
+          }, 1.38);
+        addCopyIn(1, 1.6);
         timeline
           .to(serviceCopies[1], {
             y: -45,
@@ -380,3 +380,33 @@
 
   window.LiDynasty.modules.offering = { init: initOfferingJourney };
 })();
+
+/* Atelier notify-me form (both copies; the Portfolio one is re-rendered, so listen on the document). */
+document.addEventListener('submit', async (event) => {
+  const form = event.target.closest?.('.atelier-notify-form');
+  if (!form) return;
+  event.preventDefault();
+  const feedback = form.parentElement.querySelector('.atelier-notify-feedback');
+  const button = form.querySelector('button');
+  const email = String(new FormData(form).get('email') || '').trim();
+  if (new FormData(form).get('_gotcha')) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    feedback.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  try {
+    const mode = await window.LiDynasty.sendForm('Atelier collection: notify me', { email, interest: 'Atelier collection launch' });
+    form.reset();
+    feedback.textContent = mode === 'mailto'
+      ? 'Your email app should now open. Press send there and you are on the list.'
+      : 'You are on the list. We will let you know first.';
+  } catch (error) {
+    console.error(error);
+    feedback.textContent = 'Sorry, that did not go through. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Notify me';
+  }
+});

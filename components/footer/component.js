@@ -13,15 +13,18 @@ window.components.renderFooter = function (footer) {
               <span class="wordmark">THE LI DYNASTY</span>
               <p>Premium entertainment, modelling and atelier designer couture.<br>Cape Town, South Africa.</p>
             </div>
-            ${footer.links.map((group) => `
+            ${footer.links
+              .map((group) => ({ ...group, items: group.items.filter((item) => item.href) }))
+              .filter((group) => group.items.length)
+              .map((group) => `
               <div>
                 <b>${group.title}</b>
-                ${group.items.map((item) => `<a href="${item.href}">${item.label}</a>`).join('')}
+                ${group.items.map((item) => `<a href="${item.href}"${/^https?:/.test(item.href) ? ' target="_blank" rel="noopener"' : ''}>${item.label}</a>`).join('')}
               </div>
             `).join('')}
           </div>
           <div class="footer-bottom">
-            <span>© 2026 The Li Dynasty. All rights reserved.</span>
+            <span>© ${new Date().getFullYear()} The Li Dynasty. All rights reserved.</span>
             <span>MADE IN CAPE TOWN</span>
           </div>
         </div>

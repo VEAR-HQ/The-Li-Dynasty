@@ -78,7 +78,7 @@
   padding:2.2rem 1rem .8rem;
   color:var(--champ);
   font:italic 1.25rem var(--serif);
-  background:linear-gradient(transparent,#001E3Db8);
+  background:linear-gradient(transparent,#000814b8);
 }
 
 @media(max-width:600px) {
@@ -190,7 +190,7 @@
 
 .portfolio-item figcaption {
   font-size:1.4rem;
-  background:linear-gradient(transparent,rgba(0,30,61,.78));
+  background:linear-gradient(transparent,rgba(0,8,20,.78));
   padding:3rem 1.2rem 1rem;
 }
 
@@ -374,7 +374,7 @@
   overflow:hidden;
   aspect-ratio:4/5;
   background:var(--navy);
-  box-shadow:0 12px 30px rgba(0,30,61,.12);
+  box-shadow:0 12px 30px rgba(0,8,20,.12);
 }
 
 .design-look-model {
