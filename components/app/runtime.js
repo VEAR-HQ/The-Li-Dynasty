@@ -16,9 +16,18 @@ window.LiDynasty.sendForm = async function (subject, fields) {
     const response = await fetch(settings.formEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ _subject: subject, ...fields })
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        ...(fields.email ? { _replyto: fields.email } : {}),
+        ...fields
+      })
     });
     if (!response.ok) throw new Error('Form endpoint returned ' + response.status);
+    // FormSubmit answers 200 with success 'false' when the form is not yet activated.
+    const result = await response.json().catch(() => ({}));
+    if (String(result.success) === 'false') throw new Error(result.message || 'Form endpoint declined the submission');
     return 'sent';
   }
   const body = Object.entries(fields)

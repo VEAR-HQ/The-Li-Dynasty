@@ -6,10 +6,12 @@ window.siteSettings = {
   // Professional name shown under the quote in The House section, e.g. 'Li'.
   performerName: '',
   // Public contact email. Used for the mailto link and as the enquiry fallback.
-  email: 'hello@thelidynasty.co.za',
-  // Form endpoint for booking enquiries and reviews (e.g. 'https://formspree.io/f/abcdwxyz').
+  email: 'info.thelidynasty@gmail.com',
+  // Where enquiries, reviews and Atelier sign-ups are delivered. FormSubmit (formsubmit.co) forwards
+  // each submission to the inbox in the URL. The very first submission sends an activation email to
+  // that inbox: click 'Activate Form' in it once, and every submission after that is delivered.
   // While blank, the forms open the visitor's email app with the details pre-filled.
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/info.thelidynasty@gmail.com',
   // Full profile URLs. Blank links are not shown.
   social: {
     instagram: '',
